@@ -176,7 +176,10 @@ describe("MapLocation", () => {
 
     it("draws a plain square in the dungeon label colour with a black outline", () => {
       const square = renderLinkedToEP(true);
-      expect(square.style.backgroundColor).toBe("rgb(50, 205, 50)");
+      // Normalise the expected colour through the test DOM: jsdom reports rgb(), happy-dom keeps hex
+      const expected = document.createElement("div");
+      expected.style.backgroundColor = "#32cd32"; // Eastern Palace label colour (LimeGreen)
+      expect(square.style.backgroundColor).toBe(expected.style.backgroundColor);
       expect(square.className).toContain("border-black");
       expect(square.className).not.toContain("bg-status-available");
       // No boss square or prize icon
