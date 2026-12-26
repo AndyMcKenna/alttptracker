@@ -151,7 +151,14 @@ export interface SettingsState {
   autotracking: boolean;
   mapMode: MapMode;
   includeDungeonItemsInCounter?: boolean;
+  clickToOpenChestTooltips: boolean;
+  /** Seconds before a click-opened chest tooltip closes by itself (0 = never) */
+  chestTooltipTimeout: number;
   connectionLinesMode: "none" | "caves" | "dungeons" | "all";
+  showConnectionLinesOnHover: boolean;
+  newInstanceOnRefresh: boolean;
+  autotrackSyncItems: boolean;
+  autotrackSyncKeys: boolean;
   connectionLineColor: string;
   spriteName: string;
   colouredChests: boolean;
@@ -228,6 +235,12 @@ export const initialState: SettingsState = {
   includeDungeonItemsInCounter: false,
   mapMode: "normal",
   connectionLinesMode: "all",
+  showConnectionLinesOnHover: false,
+  newInstanceOnRefresh: false,
+  autotrackSyncItems: true,
+  autotrackSyncKeys: true,
+  clickToOpenChestTooltips: false,
+  chestTooltipTimeout: 10,
   connectionLineColor: "#ff00f9ff",
   spriteName: "link",
   colouredChests: true,

@@ -22,6 +22,9 @@ export const REMEMBERED_SETTINGS = [
   "showChestTooltips",
   "mapMode",
   "connectionLinesMode",
+  "clickToOpenChestTooltips",
+  "chestTooltipTimeout",
+  "showConnectionLinesOnHover",
   "spriteName",
   "entranceLabelsMode",
   "showInsetBossSquare",
@@ -32,6 +35,7 @@ export const REMEMBERED_SETTINGS = [
   "showKeyTotals",
   "eventLogMode",
   "logTriforcePieces",
+  "newInstanceOnRefresh",
 
   // Colours
   "appBackground",
@@ -43,6 +47,8 @@ export const REMEMBERED_SETTINGS = [
 
   // Gameplay
   "autotracking",
+  "autotrackSyncItems",
+  "autotrackSyncKeys",
   "sequenceBreaks",
   "assumeOldManOnCollect",
 ] as const satisfies readonly (keyof SettingsState)[];

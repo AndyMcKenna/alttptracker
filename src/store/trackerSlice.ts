@@ -6,6 +6,7 @@ import type { ScoutedItem } from "./scoutsSlice";
 export interface TrackerState {
    currentMode: "none" | "scout" | "connect" | "generic_connect" |  "entrance_select" | "follower";
    modalOpen: "none" | "mystery" | "entrance" | "connections" | "itemEntrances"
+   openedChestTooltip: string | null;
    selectedLocation: string | null;
    selectedEntrance: string | null;
    hoveredMarker: string | null;
@@ -13,7 +14,13 @@ export interface TrackerState {
    hoveredScout: ScoutedItem | null;
    instanceId: string;
    rehydrated: boolean;
+   connectionLinesHidden: boolean;
+   /** Connection line active mode, overrides saved setting until reload */
+   connectionLinesModeOverride: ConnectionLinesViewMode | null;
 }
+
+export type ConnectionLinesViewMode = "caves" | "dungeons" | "all";
+const CONNECTION_LINES_CYCLE: ConnectionLinesViewMode[] = ["caves", "dungeons", "all"];
 
 const initialState: TrackerState = {
     currentMode: "none",
@@ -25,6 +32,9 @@ const initialState: TrackerState = {
     hoveredScout: null,
     instanceId: getSessionInstanceId(),
     rehydrated: false,
+    openedChestTooltip: null,
+    connectionLinesHidden: false,
+    connectionLinesModeOverride: null,
 };
 
 export const trackerSlice = createSlice({
@@ -50,6 +60,16 @@ export const trackerSlice = createSlice({
     setSelectedLocation: (state, action) => {
       state.selectedLocation = action.payload;
     },
+    toggleConnectionLinesHidden: (state) => {
+      state.connectionLinesHidden = !state.connectionLinesHidden;
+    },
+    /** Caves → Dungeons → All, starting from the mode currently shown; shows the lines if they were hidden. */
+    cycleConnectionLinesMode: (state, action: { payload: "none" | ConnectionLinesViewMode }) => {
+      const current = state.connectionLinesModeOverride ?? action.payload;
+      const index = current === "none" ? -1 : CONNECTION_LINES_CYCLE.indexOf(current);
+      state.connectionLinesModeOverride = CONNECTION_LINES_CYCLE[(index + 1) % CONNECTION_LINES_CYCLE.length];
+      state.connectionLinesHidden = false;
+    },
     setCurrentMode: (state, action) => {
       state.currentMode = action.payload;
     },
@@ -62,6 +82,9 @@ export const trackerSlice = createSlice({
     setHoveredMarker: (state, action) => {
       state.hoveredMarker = action.payload;
     },
+    setOpenedChestTooltip: (state, action: { payload: string | null }) => {
+      state.openedChestTooltip = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(REMEMBER_REHYDRATED, (state) => {
@@ -70,5 +93,6 @@ export const trackerSlice = createSlice({
   },
 });
 
-export const { setModalOpen, setModalClose, setSelectedEntrance, setSelectedLocation, setCurrentMode, setHoveredDungeon, setHoveredScout, setHoveredMarker } = trackerSlice.actions;
+export const { setModalOpen, setModalClose, setSelectedEntrance, setSelectedLocation, setCurrentMode, setHoveredDungeon, setHoveredScout, setHoveredMarker, toggleConnectionLinesHidden, cycleConnectionLinesMode, setOpenedChestTooltip } =
+  trackerSlice.actions;
 export default trackerSlice.reducer;
