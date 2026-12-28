@@ -28,7 +28,13 @@ jobs:
       - name: Build
         run: bun run build
 
-      # The app uses BrowserRouter, so let Pages serve the app for deep links such as /tracker
+      # Password screen, noindex and robots.txt so this test build isn't mistaken for the real tracker
+      - name: Apply password screen
+        env:
+          SITE_PASSWORD_HASH: ${{ secrets.SITE_PASSWORD_HASH }}
+        run: node deploy/apply-site-gate.mjs dist
+
+      # The app uses BrowserRouter, so let Pages serve the (gated) app for deep links such as /tracker
       - name: Add SPA fallback and custom domain
         run: |
           cp dist/index.html dist/404.html
